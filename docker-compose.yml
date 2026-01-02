@@ -1,0 +1,78 @@
+version: "3.9"
+
+services:
+  api-gateway:
+    build: ./api-gateway
+    container_name: cloudopshub-api-gateway
+    ports:
+      - "8000:8000"
+    depends_on:
+      - auth-service
+      - org-service
+      - user-service
+      - project-service
+      - event-service
+      - monitor-service
+    networks:
+      - cloudopshub-network
+    restart: unless-stopped
+
+  auth-service:
+    build: ./auth-service
+    container_name: cloudopshub-auth-service
+    expose:
+      - "8000"
+    networks:
+      - cloudopshub-network
+    restart: unless-stopped
+
+  org-service:
+    build: ./org-service
+    container_name: cloudopshub-org-service
+    expose:
+      - "8000"
+    networks:
+      - cloudopshub-network
+    restart: unless-stopped
+
+  user-service:
+    build: ./user-service
+    container_name: cloudopshub-user-service
+    expose:
+      - "8000"
+    networks:
+      - cloudopshub-network
+    restart: unless-stopped
+
+  project-service:
+    build: ./project-service
+    container_name: cloudopshub-project-service
+    expose:
+      - "8000"
+    networks:
+      - cloudopshub-network
+    restart: unless-stopped
+
+  event-service:
+    build: ./event-service
+    container_name: cloudopshub-event-service
+    expose:
+      - "8000"
+    networks:
+      - cloudopshub-network
+    restart: unless-stopped
+
+  monitor-service:
+    build: ./monitor-service
+    container_name: cloudopshub-monitor-service
+    expose:
+      - "8000"
+    networks:
+      - cloudopshub-network
+    restart: unless-stopped
+
+networks:
+  cloudopshub-network:
+    driver: bridge
+
+
